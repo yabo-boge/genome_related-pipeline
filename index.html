@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>连连看小游戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="branding">
+      <div class="logo">🔗</div>
+      <div>
+        <p class="eyebrow">小游戏</p>
+        <h1>连连看</h1>
+        <p class="tagline">连接相同图案，折线不超过两次转弯。</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="start-btn" class="primary">开始新游戏</button>
+      <button id="reset-btn" class="ghost">重置当前局</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel stats">
+      <div class="stat">
+        <p class="label">用时</p>
+        <p class="value" id="time-elapsed">0:00</p>
+      </div>
+      <div class="stat">
+        <p class="label">步数</p>
+        <p class="value" id="move-count">0</p>
+      </div>
+      <div class="stat">
+        <p class="label">已配对</p>
+        <p class="value" id="match-count">0</p>
+      </div>
+      <div class="stat">
+        <p class="label">剩余</p>
+        <p class="value" id="remain-count">0</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="board-header">
+        <div>
+          <h2>棋盘</h2>
+          <p class="muted">点击两个相同图案，若可通过不超过两次转弯的连线相连，就能消除它们。</p>
+        </div>
+        <div class="difficulty">
+          <label for="rows-input">行数</label>
+          <input id="rows-input" type="number" min="4" max="10" value="6" />
+          <label for="cols-input">列数</label>
+          <input id="cols-input" type="number" min="6" max="12" value="10" />
+        </div>
+      </div>
+      <div id="board" class="board" aria-label="连连看棋盘" role="grid"></div>
+      <div id="overlay" class="overlay hidden">
+        <div class="modal">
+          <p class="modal-eyebrow">恭喜通关 🎉</p>
+          <h3 id="final-time"></h3>
+          <p id="final-steps" class="muted"></p>
+          <div class="modal-actions">
+            <button class="primary" id="play-again">再来一局</button>
+            <button class="ghost" id="keep-board">继续看看</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel info">
+      <h2>玩法提示</h2>
+      <ul>
+        <li>连线可以穿过空白区域，且最多只能有两次拐弯，也就是由三条直线组成。</li>
+        <li>外圈有一圈隐形边框，偶尔可以利用边框绕路。</li>
+        <li>点击第一张牌后会高亮，再点击第二张；匹配成功会被消除，失败则自动取消选择。</li>
+        <li>更换行列数后点击“开始新游戏”即可重新生成新棋盘。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">祝你玩得开心，刷新你的最快纪录！</footer>
+  <script src="app.js"></script>
+</body>
+</html>
